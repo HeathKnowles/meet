@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useMove } from 'react-aria'
 import type { MoveMoveEvent } from '@react-types/shared'
 import {
@@ -33,7 +33,9 @@ import {
  * Arrow key panning and +/-/0 zoom are on a keydown listener attached to the
  * tile container (which has tabIndex=0 and focus).
  */
-export const useScreenShareZoom = () => {
+export const useScreenShareZoom = ({
+  isLaserPointerEnabled = false,
+}: { isLaserPointerEnabled?: boolean } = {}) => {
   const zoomRef = useRef(MIN_ZOOM)
   const panRef = useRef<PanOffset>({ x: 0, y: 0 })
   const draggingRef = useRef(false)
@@ -73,11 +75,16 @@ export const useScreenShareZoom = () => {
   const applyCursor = useCallback(() => {
     const el = surfaceElRef.current
     if (!el) return
-    el.style.cursor = getCursorFromZoomState(
-      zoomRef.current,
-      draggingRef.current
-    )
-  }, [])
+    // The user's own laser dot replaces the native cursor while pointing.
+    el.style.cursor = isLaserPointerEnabled
+      ? 'none'
+      : getCursorFromZoomState(zoomRef.current, draggingRef.current)
+  }, [isLaserPointerEnabled])
+
+  // Reapply the cursor when the laser pointer is toggled on or off.
+  useEffect(() => {
+    applyCursor()
+  }, [applyCursor])
 
   const setZoom = useCallback(
     (next: number) => {

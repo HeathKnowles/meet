@@ -28,6 +28,7 @@ import { KeyboardShortcutHint } from './KeyboardShortcutHint'
 import { layoutStore, clearPinnedTrack } from '@/stores/layout'
 import { ParticipantMetadata } from './ParticipantMetadata'
 import { getParticipantColor } from '@/features/rooms/utils/getParticipantColor'
+import { LaserPointerSurface } from '@/features/laserPointer/components/LaserPointerSurface'
 
 export function TrackRefContextIfNeeded(
   props: React.PropsWithChildren<{
@@ -153,9 +154,18 @@ export const ParticipantTile: (
     // there without the dead fullscreen button.
     trackMedia =
       isRemoteScreenShare && !disableTileControls ? (
-        <ScreenShareZoomableVideo tileRef={tileRef}>
+        <ScreenShareZoomableVideo
+          tileRef={tileRef}
+          sharerIdentity={trackReference.participant.identity}
+        >
           {videoTrack}
         </ScreenShareZoomableVideo>
+      ) : isScreenShare ? (
+        <LaserPointerSurface
+          sharerIdentity={trackReference.participant.identity}
+        >
+          {videoTrack}
+        </LaserPointerSurface>
       ) : (
         videoTrack
       )

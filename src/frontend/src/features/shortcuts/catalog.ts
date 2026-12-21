@@ -14,6 +14,7 @@ export type ShortcutId =
   | 'toggle-chat'
   | 'toggle-participants'
   | 'raise-hand'
+  | 'toggle-laser-pointer'
   | 'recording'
   | 'reaction'
   | 'fullscreen'
@@ -85,6 +86,11 @@ export const shortcutCatalog: ShortcutDescriptor[] = [
     id: 'raise-hand',
     category: 'interaction',
     shortcut: { key: 'H', ctrlKey: true, shiftKey: true },
+  },
+  {
+    id: 'toggle-laser-pointer',
+    category: 'interaction',
+    shortcut: { key: 'K', ctrlKey: true, shiftKey: true },
   },
   {
     id: 'toggle-chat',

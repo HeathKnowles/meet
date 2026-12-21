@@ -285,6 +285,13 @@
       "start": "Share screen",
       "stop": "Stop screen share"
     },
+    "laserPointer": {
+      "start": "Turn on laser pointer",
+      "stop": "Turn off laser pointer",
+      "on": "Laser pointer on",
+      "off": "Laser pointer off",
+      "you": "You"
+    },
     "leave": "Leave",
     "participants": {
       "open": "Hide everyone",
@@ -851,6 +858,7 @@
       "fullscreen": "Toggle fullscreen",
       "recording": "Toggle recording panel",
       "raise-hand": "Raise or lower hand",
+      "toggle-laser-pointer": "Turn the laser pointer on or off",
       "toggle-chat": "Toggle chat",
       "toggle-participants": "Toggle participants",
       "open-shortcuts-settings": "Open shortcuts settings",

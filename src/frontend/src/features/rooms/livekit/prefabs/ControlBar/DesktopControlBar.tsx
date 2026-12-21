@@ -6,6 +6,7 @@ import { Track } from 'livekit-client'
 import { HandToggle } from '../../components/controls/HandToggle'
 import { ScreenShareToggle } from '../../components/controls/ScreenShareToggle'
 import { SubtitlesToggle } from '../../components/controls/SubtitlesToggle'
+import { LaserPointerToggle } from '@/features/laserPointer/components/LaserPointerToggle'
 import { OptionsButton } from '../../components/controls/Options/OptionsButton'
 import { StartMediaButton } from '../../components/controls/StartMediaButton'
 import { MoreOptions } from './MoreOptions'
@@ -88,6 +89,7 @@ export function DesktopControlBar({
             }
           />
         )}
+        <LaserPointerToggle />
         <SubtitlesToggle />
         <HandToggle />
         <OptionsButton />

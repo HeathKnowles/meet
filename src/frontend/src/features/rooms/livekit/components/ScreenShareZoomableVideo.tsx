@@ -4,9 +4,15 @@ import { useTranslation } from 'react-i18next'
 import { useScreenShareZoom } from '../hooks/useScreenShareZoom'
 import { useScreenReaderAnnounce } from '@/hooks/useScreenReaderAnnounce'
 import { ScreenShareZoomControls } from './ScreenShareZoomControls'
+import { useLaserPointerSender } from '@/features/laserPointer/hooks/useLaserPointerSender'
+import { LaserPointerOverlay } from '@/features/laserPointer/components/LaserPointerOverlay'
+import { laserPointerStore } from '@/stores/laserPointer'
+import { useSnapshot } from 'valtio'
 
 interface ScreenShareZoomableVideoProps {
   tileRef: React.RefObject<HTMLDivElement | null>
+  /** Identity of the participant sharing this screen (laser pointer target). */
+  sharerIdentity: string
   children: ReactNode
 }
 
@@ -14,9 +20,17 @@ interface ScreenShareZoomableVideoProps {
 // this wrapper, leaves the video subtree untouched.
 export const ScreenShareZoomableVideo = ({
   tileRef,
+  sharerIdentity,
   children,
 }: ScreenShareZoomableVideoProps) => {
-  const zoom = useScreenShareZoom()
+  const { isEnabled: isLaserPointerEnabled } = useSnapshot(laserPointerStore)
+  const zoom = useScreenShareZoom({
+    isLaserPointerEnabled,
+  })
+  useLaserPointerSender({
+    sharerIdentity,
+    surfaceRef: zoom.surfaceElRef,
+  })
   const { t } = useTranslation('rooms', { keyPrefix: 'screenShareZoom' })
   const announce = useScreenReaderAnnounce()
 
@@ -78,9 +92,11 @@ export const ScreenShareZoomableVideo = ({
             height: '100%',
             pointerEvents: 'none',
             transformOrigin: 'center center',
+            position: 'relative',
           }}
         >
           {children}
+          <LaserPointerOverlay sharerIdentity={sharerIdentity} />
         </div>
       </div>
       <ScreenShareZoomControls

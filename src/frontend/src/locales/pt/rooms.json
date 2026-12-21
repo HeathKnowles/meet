@@ -285,6 +285,13 @@
       "start": "Compartilhar tela",
       "stop": "Parar compartilhamento de tela"
     },
+    "laserPointer": {
+      "start": "Ativar o ponteiro laser",
+      "stop": "Desativar o ponteiro laser",
+      "on": "Ponteiro laser ativado",
+      "off": "Ponteiro laser desativado",
+      "you": "Você"
+    },
     "leave": "Sair",
     "participants": {
       "open": "Ocultar todos",
@@ -851,6 +858,7 @@
       "fullscreen": "Alternar tela cheia",
       "recording": "Alternar painel de gravação",
       "raise-hand": "Levantar ou abaixar a mão",
+      "toggle-laser-pointer": "Ativar ou desativar o ponteiro laser",
       "toggle-chat": "Alternar chat",
       "toggle-participants": "Alternar participantes",
       "open-shortcuts-settings": "Abrir configurações de atalhos",

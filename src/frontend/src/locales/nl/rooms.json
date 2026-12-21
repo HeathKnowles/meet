@@ -285,6 +285,13 @@
       "start": "Scherm delen",
       "stop": "Stop schermdelen"
     },
+    "laserPointer": {
+      "start": "Laserpointer inschakelen",
+      "stop": "Laserpointer uitschakelen",
+      "on": "Laserpointer ingeschakeld",
+      "off": "Laserpointer uitgeschakeld",
+      "you": "Jij"
+    },
     "leave": "Vertrekken",
     "participants": {
       "open": "Verberg iedereen",
@@ -851,6 +858,7 @@
       "fullscreen": "Volledig scherm wisselen",
       "recording": "Opnamepaneel wisselen",
       "raise-hand": "Hand opsteken of laten zakken",
+      "toggle-laser-pointer": "Laserpointer in- of uitschakelen",
       "toggle-chat": "Chat tonen/verbergen",
       "toggle-participants": "Deelnemers tonen/verbergen",
       "open-shortcuts-settings": "Sneltoets-instellingen openen",

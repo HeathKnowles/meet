@@ -34,6 +34,7 @@ import { SyncDevicePreferences } from '@/features/rooms/livekit/components/SyncD
 import { RoomSilentMicDetector } from '@/features/rooms/components/SilentMicDetector'
 import { LowerHandOnSpeaking } from '@/features/rooms/livekit/components/LowerHandOnSpeaking'
 import { LobbyProvider } from '@/features/rooms/components/LobbyProvider'
+import { useLaserPointerReceiver } from '@/features/laserPointer/hooks/useLaserPointerReceiver'
 
 /**
  * @public
@@ -77,6 +78,7 @@ const getScreenSharePermissionDeniedScope = (
  */
 export function VideoConference({ ...props }: VideoConferenceProps) {
   useNoiseReduction()
+  useLaserPointerReceiver()
 
   const { isOpen: isPictureInPictureOpen } = usePictureInPicture()
 

@@ -285,6 +285,13 @@
       "start": "Bildschirm freigeben",
       "stop": "Bildschirmfreigabe beenden"
     },
+    "laserPointer": {
+      "start": "Laserpointer einschalten",
+      "stop": "Laserpointer ausschalten",
+      "on": "Laserpointer ein",
+      "off": "Laserpointer aus",
+      "you": "Du"
+    },
     "leave": "Verlassen",
     "participants": {
       "open": "Alle ausblenden",
@@ -851,6 +858,7 @@
       "fullscreen": "Vollbild umschalten",
       "recording": "Aufnahmepanel umschalten",
       "raise-hand": "Hand heben oder senken",
+      "toggle-laser-pointer": "Laserpointer ein- oder ausschalten",
       "toggle-chat": "Chat anzeigen/ausblenden",
       "toggle-participants": "Teilnehmende anzeigen/ausblenden",
       "open-shortcuts-settings": "Tastenkürzel-Einstellungen öffnen",

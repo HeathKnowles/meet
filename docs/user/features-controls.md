@@ -135,6 +135,7 @@ Meet has no button to turn off a single participant's camera.
 
 - Several people can share at once, and you can zoom into someone else's share.
 - To share sound, pick a tab and keep **Share with tab audio** on. Sound from a window or a whole screen depends on your browser, see [Browser support](#browser-support).
+- Turn on the **laser pointer** (flashlight button beside **Share screen**) and move your mouse or pen over a shared screen to point at something: everyone sees a colored dot with your name, which fades out after a couple of seconds. Pointers appear for people watching in a browser, but not in a recording.
 
 ### Raised hands
 

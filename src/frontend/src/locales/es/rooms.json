@@ -285,6 +285,13 @@
       "start": "Compartir pantalla",
       "stop": "Dejar de compartir"
     },
+    "laserPointer": {
+      "start": "Activar el puntero láser",
+      "stop": "Desactivar el puntero láser",
+      "on": "Puntero láser activado",
+      "off": "Puntero láser desactivado",
+      "you": "Tú"
+    },
     "leave": "Salir",
     "participants": {
       "open": "Ocultar los participantes",
@@ -850,6 +857,7 @@
       "fullscreen": "Cambiar a pantalla completa",
       "recording": "Mostrar u ocultar el panel de grabación",
       "raise-hand": "Levantar o bajar la mano",
+      "toggle-laser-pointer": "Activar o desactivar el puntero láser",
       "toggle-chat": "Mostrar/Ocultar el chat",
       "toggle-participants": "Mostrar/Ocultar los participantes",
       "open-shortcuts-settings": "Abrir los ajustes de los atajos",
